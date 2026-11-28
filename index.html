@@ -560,16 +560,16 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
       <div style="margin-top:8px" id="pTitle"></div>
     </div>
     <div class="panel" id="myVit" style="margin-top:12px"></div>
-    <div class="panel" style="margin:14px 0;border-color:#ffb00055">
-      <b>☕ Soutenir la cheffe de gare</b>
-      <p class="muted" style="font-size:14px;margin:6px 0 10px">C'est Barbu, chef de la Villa, qui a réclamé un bouton PayPal. Le voici. Fais comme tu veux… mais bon, pour un site fait à l'IA, c'est quand même de l'arnaque ! 😏 Aucun bonus en jeu, juste une gratitude éternelle 🙏</p>
-      <button class="bigbtn" id="donBtn">💸 Offrir un thé sur PayPal</button>
-    </div>
     <div class="panel" style="margin:14px 0">
       <b>💡 Boîte à idées</b>
       <p class="muted" style="font-size:14px;margin:6px 0 8px">Une idée pour améliorer ou compléter Karmatrain ? Une carte, un jeu, un bug repéré ? Écris-la ici, la cheffe de gare lit tout.</p>
       <textarea class="txt" id="ideaTxt" rows="3" maxlength="800" placeholder="Et si on pouvait…"></textarea>
       <button class="bigbtn" id="ideaGo" style="margin-top:8px">📮 Envoyer mon idée</button>
+    </div>
+    <div class="panel" style="margin:14px 0;border-color:#ffb00055">
+      <b>☕ Soutenir la cheffe de gare</b>
+      <p class="muted" style="font-size:14px;margin:6px 0 10px">C'est Barbu, chef de la Villa, qui a réclamé un bouton PayPal. Le voici. Fais comme tu veux… mais bon, pour un site fait à l'IA, c'est quand même de l'arnaque ! 😏 Aucun bonus en jeu, juste une gratitude éternelle 🙏</p>
+      <button class="bigbtn" id="donBtn">💸 Offrir un thé sur PayPal</button>
     </div>
     <h3>👤 Mon compte</h3>
     <div class="panel" id="accBox"></div>
@@ -591,7 +591,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
   <section id="admin">
     <h2>🛠️ Admin</h2>
     <p class="muted" style="margin-top:-6px">Visible uniquement sur ton compte. Les autres joueurs ne voient pas cet onglet, et le serveur refuse ces actions à tout autre compte.</p>
-    <div class="panel">
+    <div class="panel" style="margin-bottom:16px">
       <h3 style="margin-top:0">💡 Boîte à idées</h3>
       <div id="adIdeas" class="muted">Chargement…</div>
     </div>
