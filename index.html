@@ -53,6 +53,8 @@ nav .nwrap.adm a{font-size:10.5px}
 .vdots{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}.vdots i{width:6px;height:6px;border-radius:3px;background:#3a4458;transition:.3s;cursor:pointer}.vdots i.on{width:16px;background:var(--amber)}
 .pfh{display:flex;align-items:center;gap:12px}.pfh .av{width:48px;height:48px;border-radius:50%;background:#ffb00022;color:var(--amber);display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
 .vpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow:auto;padding:6px}.vpick .slot{position:relative;cursor:pointer}.vpick .slot.sel{outline:3px solid var(--amber);border-radius:12px}.vpick .num{position:absolute;top:-6px;left:-6px;z-index:5;background:var(--amber);color:#2a1a00;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}.wcell{position:relative}.wgive{position:absolute;left:2px;right:2px;bottom:2px;background:#0b0f17e6;color:#ffd75e;font-size:10px;font-weight:800;text-align:center;border-radius:6px;padding:2px 0}
+.slot .wb{position:absolute;top:2px;right:2px;z-index:4;font-size:13px;background:#0b0f17cc;border-radius:8px;padding:0 3px}
 #bar{margin:-16px -14px -30px}#bar.on{display:block}#arcFrame{display:block;width:100%;border:0;background:#0b0f17}
 nav a{color:var(--mute);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 10px;font-size:12px;font-weight:600}
 nav a span{font-size:21px;filter:grayscale(1);opacity:.7}
@@ -633,7 +635,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
         <li>Un nouveau billet arrive toutes les <b>45 min</b> en semaine et toutes les <b>30 min</b> le week-end. Tu peux en stocker <b>5</b>.</li>
         <li>Chaque billet contient <b>5 cartes</b>. La dernière est toujours <b>Rare ou mieux</b>.</li>
         <li>Les doublons sont transformés en <b>bons de compensation 🪙</b>. 150 bons = 1 billet.</li>
-        <li>🕹️ <b>Voiture Bar à Jeux</b> : ta première partie de chaque jeu, chaque jour, rapporte jusqu'à <b>30 🪙</b>. Les records sont affichés dans le Hall.</li>
+        <li>🕹️ <b>Voiture Bar à Jeux</b> (onglet Jeux) : ta première partie de chaque jeu, chaque jour, rapporte jusqu'à <b>30 🪙</b>. Ensuite, rejoue autant que tu veux pour battre ton record (affiché dans le Hall) et partage tes scores avec le bouton 📤.</li>
         <li>Certaines cartes sortent en version <b>✦ Holo</b> (4 % de chance). Et, très rarement, en version <b style="color:#ffd75e">✨ Karma</b> (0,2 % : environ une tous les 100 billets).</li>
         <li><b style="color:#ffd75e">✨ Cartes Karma</b> : la version ultime, toute dorée. Le karma s'y retourne : chaque carte Karma a sa propre <b>fin alternative</b>. Elles sont <b>numérotées</b> (Karma n°1, n°2…) dans l'ordre où les joueurs les obtiennent, et chaque nouvelle Karma est annoncée dans le Hall. On l'obtient au tirage, ou à l'Atelier en fusionnant <b>3 exemplaires ✦ Holo</b> identiques. Une carte Karma peut s'offrir ou s'échanger (elle garde son numéro d'origine) tant que tu gardes un autre exemplaire de la carte, mais elle ne se recycle pas. Environ <b>1 carte Karma sur 10 cache un cadeau 🎁</b> (billets, bons ou billet doré), offert la première fois que tu l'obtiens.</li>
         <li><b>Classique, Holo, Karma</b> : l'album compte séparément chaque version d'une carte (✦ et ✨ sous la carte, détail dans sa fiche). Seuls les exemplaires classiques en double peuvent être recyclés ; on peut offrir ou échanger ses classiques en double et ses Karma.</li>
@@ -645,6 +647,9 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
         <li><b>🎄 Calendrier de l'Avent</b> : du 1ᵉʳ au 24 décembre, une case à ouvrir chaque jour au Guichet, avec une carte de Noël exclusive (ligne Noël du rail) et un billet. Les cases 1, 6, 15 et 24 offrent en plus un billet doré : un booster avec au moins une Ultra rare garantie. Une case manquée ne se rattrape pas, mais les cartes de Noël s'échangent et s'offrent. Elles ne comptent pas dans le total de l'album, mais leur retard s'ajoute à ton retard cumulé (sauf pour celles reçues en cadeau ou par échange, comme toujours).</li>
         <li><b>🏅 Succès</b> : chaque nouveau succès débloqué rapporte des bons (10, 25, 50 ou 100 🪙 selon la difficulté).</li>
         <li><b>🥚 Cartes secrètes</b> : quelques cartes cachées ne sortent jamais des billets. Elles se découvrent en faisant quelque chose de bien précis… Touche une case « ? » de la ligne Secrets pour acheter une énigme (200 🪙). Comme les cartes de Noël, elles sont en bonus et ne comptent pas dans le total de l'album.</li>
+        <li><b>🔍 Cartes recherchées</b> : dans la fiche d'une carte (ou en touchant une carte manquante), touche « Je la recherche ». Jusqu'à 15 cartes, même celles que tu as déjà (pour recycler ou viser une Karma). Les autres joueurs voient qui recherche quoi, et ces cartes passent en premier dans les échanges et les dons.</li>
+        <li><b>✨ Vitrine et fiche joueur</b> : dans ton Profil, choisis jusqu'à 5 cartes à mettre en vitrine. Dans le Hall, touche un joueur pour voir sa fiche : vitrine, chiffres, records, cartes recherchées et album complet.</li>
+        <li><b>💡 Boîte à idées</b> (dans le Profil) : une idée pour améliorer l'appli ? Envoie-la, la cheffe de gare lit tout.</li>
         <li>Le but : compléter toutes les lignes de l'album. Bonne chance. Vraiment.</li>
       </ol>
     </div>
@@ -1218,6 +1223,7 @@ function mergeIn(st,o){
   if(o.arcDay&&o.arcDay.d===parisNow().key){ const a=st.arcDay&&st.arcDay.d===o.arcDay.d?st.arcDay:(st.arcDay={d:o.arcDay.d,g:{}}); for(const [g,v] of Object.entries(o.arcDay.g||{})) if(a.g[g]==null){ a.g[g]=v; ch=true; } }
   if(o.don&&!st.don){ st.don=1; ch=true; }
   if((+o.ideas||0)>(+st.ideas||0)){ st.ideas=+o.ideas; ch=true; }
+  if((+o.wishT||0)>(+st.wishT||0)){ st.wish=o.wish; st.wishT=o.wishT; ch=true; }
   if((+o.vitT||0)>(+st.vitT||0)){ st.vit=o.vit; st.vitT=o.vitT; ch=true; }
   if(o.ach){ st.ach=st.ach||{}; for(const [k,v] of Object.entries(o.ach)) if(!st.ach[k]){ st.ach[k]=v; ch=true; } }
   return ch;
@@ -1649,12 +1655,14 @@ function showDetail(id,forceHolo,otherColl,otherName,view){
     <div class="detail-card"><div class="tilt">${cardHTML(c,{holo:v==="h",karma:v==="k",serial:v==="k"&&ks.length?ks[0]:null})}</div></div>
     ${tabs}
     <div class="dmeta">${LIGNES[c.l].ic} Ligne ${c.l} · ${LIGNES[c.l].n}<br>
-    <b style="color:${RAR[c.r].c}">${RAR[c.r].n}</b> · ${otherName?esc(otherName)+" la possède":"Possédée"} ×${e?e.n:0}${e&&+e.g?` (dont ${+e.g} reçue${+e.g>1?"s":""})`:""}${e&&e.x?` · retards mystère : ${fmtDelay(+e.x)}`:""}${vers}${kline}<div id="ownPct" style="margin-top:6px;font-size:13px"></div></div>
+    <b style="color:${RAR[c.r].c}">${RAR[c.r].n}</b> · ${otherName?esc(otherName)+" la possède":"Possédée"} ×${e?e.n:0}${e&&+e.g?` (dont ${+e.g} reçue${+e.g>1?"s":""})`:""}${e&&e.x?` · retards mystère : ${fmtDelay(+e.x)}`:""}${vers}${kline}<div id="ownPct" style="margin-top:6px;font-size:13px"></div>${!otherColl&&e?'<div id="wishBy"></div>':""}</div>
+    ${!otherColl&&e&&!c.shame?`<div class="row" style="margin-top:12px;justify-content:center">${wishBtnHTML(id)}</div>`:""}
     ${!otherColl&&e&&(spareOf(e,id)>=1||(+e.h||0)>=3||myKarmaCodes(id).length)?`<div class="row" style="margin-top:14px;gap:8px;justify-content:center;flex-wrap:wrap">${session&&(spareOf(e,id)>=1||myKarmaCodes(id).length)?`<button class="btn2 amber" id="giftBtn">🎁 Offrir</button><button class="btn2 amber" id="tradeBtn">🔁 Échanger</button>`:""}${(+e.h||0)>=3?`<button class="btn2" id="karDBtn" style="background:linear-gradient(180deg,#fff3b0,#e0a92b);color:#3a2400;border:0">✨ Surclasser en Karma</button>`:""}${spareOf(e,id)>=1?`<button class="btn2 amber" id="recDBtn">🔧 Recycler</button>`:""}</div>`:""}
     ${!otherColl&&session&&e&&spareOf(e,id)<1&&!myKarmaCodes(id).length?`<div class="muted" style="margin-top:12px;font-size:13px">${(+e.k||0)>0?"Une carte Karma peut s'offrir ou s'échanger (avec son numéro) dès que tu as un autre exemplaire de cette carte.":e.n>=2?"Seuls les exemplaires classiques en double (et les Karma) peuvent être offerts ou échangés.":"Tu pourras l'offrir ou l'échanger quand tu l'auras en double."}</div>`:""}`;
   ov.querySelectorAll(".vtabs button").forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); showDetail(id,false,otherColl,otherName,b.dataset.v); });
   ov.classList.add("on");
   fillOwnPct(id);
+  if(!otherColl&&e){ fillWishedBy(id); bindWishBtn(ov); }
   const gb=ov.querySelector("#giftBtn"); if(gb) gb.onclick=ev=>{ ev.stopPropagation(); ov.classList.remove("on"); ov.innerHTML=""; showGift(id); };
   const rb=ov.querySelector("#recDBtn"); if(rb) rb.onclick=ev=>{ ev.stopPropagation(); ov.classList.remove("on"); ov.innerHTML=""; showAtelier(id); };
   const kb=ov.querySelector("#karDBtn"); if(kb) kb.onclick=ev=>{ ev.stopPropagation(); ov.classList.remove("on"); ov.innerHTML=""; atFocus=id; recycleConfirm(id,"karma"); };
@@ -1969,7 +1977,7 @@ function renderAlbum(){
     .map(([k,n])=>`<button data-tab="${k}" class="${albumTab===k?"on":""}">${n}</button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{ albumTab=b.dataset.tab; renderAlbum(); });
   const nNew=newShown();
-  const F=[["all","Toutes"],["miss","🔒 Manquantes"],["dup","×2 Doublons"],["new",`🆕 Nouvelles${nNew?" ("+nNew+")":""}`]];
+  const F=[["all","Toutes"],["miss","🔒 Manquantes"],["dup","×2 Doublons"],["wish",`🔍 Recherchées${myWish().length?" ("+myWish().length+")":""}`],["new",`🆕 Nouvelles${nNew?" ("+nNew+")":""}`]];
   const RF=[["","Toutes raretés"],...RORDER.map(r=>[r,RAR[r].n])];
   $("#filt").innerHTML=F.map(([k,n])=>`<button data-f="${k}" class="${albumFilter===k?"on":""}">${n}</button>`).join("")
     +`<select id="rarSel" class="rarsel${albumRar?" on":""}">${RF.map(([k,n])=>`<option value="${k}"${albumRar===k?" selected":""}>${k?n:"✦ Rareté"}</option>`).join("")}</select>`;
@@ -1979,6 +1987,7 @@ function renderAlbum(){
     if(albumRar&&c.r!==albumRar) return false;
     if(albumFilter==="miss") return !e;
     if(albumFilter==="dup") return e&&e.n>=2;
+    if(albumFilter==="wish") return myWish().includes(c.id);
     if(albumFilter==="new") return isNewCard(c.id);
     return true; };
   const lignes = albumTab==="all"?Object.keys(LIGNES):[albumTab];
@@ -1994,15 +2003,15 @@ function renderAlbum(){
     shown+=cs.length;
     return `<div class="lhead"><h3>${LIGNES[l].ic} Ligne ${l} · ${LIGNES[l].n}</h3><span class="muted mono">${filtered?cs.length+" carte"+(cs.length>1?"s":""):got+"/"+all.length}</span></div>
       <div class="grid">${cs.map(c=>{ const e=state.coll[c.id];
-        return `<div class="slot" data-id="${c.id}" data-own="${e?1:0}">${e&&isNewCard(c.id)?'<div class="newb">NOUVEAU</div>':""}${e&&e.n>1?`<div class="cnt">×${e.n}</div>`:""}${e?vbHTML(vn(e,c.id))+cardHTML(c,{holo:topV(e)==="h",karma:topV(e)==="k",serial:bestKs(e)}):lockedHTML(c)}</div>`; }).join("")}</div>`;
+        return `<div class="slot" data-id="${c.id}" data-own="${e?1:0}">${myWish().includes(c.id)?'<div class="wb">🔍</div>':""}${e&&isNewCard(c.id)?'<div class="newb">NOUVEAU</div>':""}${e&&e.n>1?`<div class="cnt">×${e.n}</div>`:""}${e?vbHTML(vn(e,c.id))+cardHTML(c,{holo:topV(e)==="h",karma:topV(e)==="k",serial:bestKs(e)}):lockedHTML(c)}</div>`; }).join("")}</div>`;
   }
   $("#albumBody").innerHTML = (albumFilter==="new"&&nNew?`<button class="btn2" id="seenAll" style="width:100%;margin-bottom:10px">✓ Tout marquer comme vu</button>`:"")
-    + (html||`<div class="panel muted" style="text-align:center">${albumFilter==="new"?"Aucune nouvelle carte. Ouvre un billet !":albumFilter==="dup"?"Aucun doublon ici.":albumFilter==="miss"?"Rien ne manque ici. Bravo !":"Aucune carte."}</div>`);
+    + (html||`<div class="panel muted" style="text-align:center">${albumFilter==="new"?"Aucune nouvelle carte. Ouvre un billet !":albumFilter==="dup"?"Aucun doublon ici.":albumFilter==="miss"?"Rien ne manque ici. Bravo !":albumFilter==="wish"?"Aucune carte recherchée. Ouvre une carte et touche 🔍 Je la recherche.":"Aucune carte."}</div>`);
   const sa=$("#seenAll"); if(sa) sa.onclick=()=>{ newShow={}; state.newC={}; save(); updateBadges(); renderAlbum(); toast("Tout est marqué comme vu"); };
   { const w=$("#wall910"); if(w){ let n=0,t0=0; w.onclick=()=>{ const t=Date.now(); n=t-t0<2500?n+1:1; t0=t; w.classList.remove("bump"); void w.offsetWidth; w.classList.add("bump"); vibrate(20); if(n>=3){ n=0; unlockSecret("voie"); } }; } }
   $("#albumBody").querySelectorAll(".slot").forEach(s=>s.onclick=()=>{
     if(s.dataset.own==="1") showDetail(+s.dataset.id);
-    else { SFX.tap(); track42(+s.dataset.id); const lc=BYID[+s.dataset.id]; if(lc.sec) showSecretHint(lc); else toast(`${num(+s.dataset.id)} · ${RAR[lc.r].n} — pas encore trouvée`); }
+    else { SFX.tap(); track42(+s.dataset.id); const lc=BYID[+s.dataset.id]; if(lc.sec) showSecretHint(lc); else showMissing(lc); }
   });
 }
 function titleFor(p){
@@ -2475,31 +2484,34 @@ async function showTrade(id,code){
   if(!session) return toast("Connecte-toi pour échanger");
   const first=code||(spare(id)>=1?id:(myKarmaCodes(id)[0]||id));
   try{ const fr=await rpc("kt_leaderboard",{}); if(fr) lbRows=fr; }catch(e){ return toast(errMsg(e)); }
-  const me=session.pseudo.toLowerCase();
+  const me=session.pseudo.toLowerCase(), OW=await othersWish(), wOf=p=>((OW.find(x=>String(x.p).toLowerCase()===String(p).toLowerCase())||{}).w)||[];
   const others=lbRows.filter(v=>String(v.pseudo).toLowerCase()!==me).map(v=>{
-    const coll=v.coll||{};
+    const coll=v.coll||{}, wish=wOf(v.pseudo);
     const miss=k=>!(state.coll[cidOf(k)]&&state.coll[cidOf(k)].n>0);
-    const offer=[...karmaCodesOf(coll),...Object.entries(coll).filter(([k,e])=>BYID[k]&&e&&spareOf(e,k)>=1).map(([k])=>+k).sort((x,y)=>(miss(y)-miss(x))||(x-y))];
+    const mw=k=>myWish().includes(cidOf(k));
+    const offer=[...karmaCodesOf(coll),...Object.entries(coll).filter(([k,e])=>BYID[k]&&e&&spareOf(e,k)>=1).map(([k])=>+k)].sort((x,y)=>(mw(y)-mw(x))||(x<0?-1:0)-(y<0?-1:0)||(miss(y)-miss(x))||(cidOf(x)-cidOf(y)));
+    const nwish=offer.filter(mw).length;
     const nmiss=offer.filter(miss).length;
     const lacks=!(coll[id]&&coll[id].n>0);
-    return {pseudo:String(v.pseudo),coll,offer,lacks,nmiss};
-  }).filter(o=>o.offer.length).sort((a,b)=>(b.lacks-a.lacks)||(b.nmiss-a.nmiss)||(b.offer.length-a.offer.length));
+    const wants=wish.includes(id);
+    return {pseudo:String(v.pseudo),coll,offer,lacks,nmiss,wish,wants,nwish};
+  }).filter(o=>o.offer.length).sort((a,b)=>(b.wants-a.wants)||(b.nwish-a.nwish)||(b.lacks-a.lacks)||(b.nmiss-a.nmiss)||(b.offer.length-a.offer.length));
   modal(`<h3>🔁 Échanger des cartes</h3>
     <div style="width:38%;margin:0 auto 8px">${codeCard(first)}</div>
     <p class="muted" style="margin:0 0 12px;font-size:14px;text-align:center">Tu proposes « ${esc(BYID[id].t)} »${first<0?` en version <b style="color:#ffd75e">✨ Karma n°${serOf(first)}</b>`:""}. Avec qui ?</p>
-    ${others.length?others.map((o,i)=>`<button class="tplayer" data-i="${i}"><span><b>${esc(o.pseudo.slice(0,20))}</b><small>${o.offer.length} doublon${o.offer.length>1?"s":""}${o.nmiss?` · ${o.nmiss} qui te manque${o.nmiss>1?"nt":""}`:""}</small></span>${o.lacks?'<span class="tag">✨ n\'a pas ta carte</span>':""}</button>`).join(""):'<p class="muted">Personne n\'a de doublon qui te manque pour l\'instant.</p>'}
+    ${others.length?others.map((o,i)=>`<button class="tplayer" data-i="${i}"><span><b>${esc(o.pseudo.slice(0,20))}</b><small>${o.offer.length} doublon${o.offer.length>1?"s":""}${o.nmiss?` · ${o.nmiss} qui te manque${o.nmiss>1?"nt":""}`:""}${o.nwish?` · <span style="color:#7ff3ff">🔍 ${o.nwish} que tu recherches</span>`:""}</small></span>${o.wants?'<span class="tag" style="background:#7ff3ff22;color:#7ff3ff">🔍 la recherche</span>':o.lacks?'<span class="tag">✨ n\'a pas ta carte</span>':""}</button>`).join(""):'<p class="muted">Personne n\'a de doublon qui te manque pour l\'instant.</p>'}
     <button class="btn2" style="width:100%;margin-top:6px" id="tNo">Annuler</button>`, m=>{
       m.querySelector("#tNo").onclick=closeModal;
       m.querySelectorAll(".tplayer").forEach(b=>b.onclick=()=>{ SFX.tap(); tradePickWant({first:id,code:first,o:others[+b.dataset.i],want:[],give:[first]}); });
   });
 }
-function pickGrid(ids,sel,mark){
-  return `<div class="tgrid">${ids.map(k=>`<div class="slot${sel.includes(k)?" sel":""}" data-id="${k}">${sel.includes(k)?'<div class="cnt tick">✓</div>':""}${mark&&mark(k)?'<div class="cnt" style="left:4px;right:auto;background:#3ddc84;color:#04220f">🆕</div>':""}${codeCard(k)}</div>`).join("")}</div>`;
+function pickGrid(ids,sel,mark,wmark){
+  return `<div class="tgrid">${ids.map(k=>`<div class="slot${sel.includes(k)?" sel":""}" data-id="${k}">${sel.includes(k)?'<div class="cnt tick">✓</div>':""}${mark&&mark(k)?'<div class="cnt" style="left:4px;right:auto;background:#3ddc84;color:#04220f">🆕</div>':""}${wmark&&wmark(k)?'<div class="cnt" style="left:4px;right:auto;top:auto;bottom:4px;background:#7ff3ff;color:#06343a">🔍</div>':""}${codeCard(k)}</div>`).join("")}</div>`;
 }
 function tradePickWant(T){
   modal(`<h3>🔁 Tu reçois…</h3>
-    <p class="muted" style="margin:0;font-size:14px">Choisis jusqu'à ${TMAX} cartes de <b style="color:var(--txt)">${esc(T.o.pseudo.slice(0,20))}</b>, y compris ses <b style="color:#ffd75e">✨ Karma</b>. 🆕 = tu ne l'as pas encore.</p>
-    ${pickGrid(T.o.offer,T.want,k=>!(state.coll[cidOf(k)]&&state.coll[cidOf(k)].n>0))}
+    <p class="muted" style="margin:0;font-size:14px">Choisis jusqu'à ${TMAX} cartes de <b style="color:var(--txt)">${esc(T.o.pseudo.slice(0,20))}</b>, y compris ses <b style="color:#ffd75e">✨ Karma</b>. 🆕 = tu ne l'as pas encore · 🔍 = tu la recherches.</p>
+    ${pickGrid(T.o.offer,T.want,k=>!(state.coll[cidOf(k)]&&state.coll[cidOf(k)].n>0),k=>myWish().includes(cidOf(k)))}
     <button class="bigbtn" id="tNext" ${T.want.length?"":"disabled"}>Suivant (${T.want.length}/${TMAX}) →</button>
     <button class="btn2" style="width:100%;margin-top:10px" id="tBack">← Changer de joueur</button>`, m=>{
       m.querySelector("#tBack").onclick=()=>showTrade(T.first,T.code);
@@ -2512,11 +2524,11 @@ function tradePickWant(T){
 function tradePickGive(T){
   const mine=[...myDups(),...myKarmaCodes()]; T.give=T.give.filter(k=>mine.includes(k));
   const lacks=k=>!(T.o.coll[cidOf(k)]&&T.o.coll[cidOf(k)].n>0);
-  const val=k=>(k<0?100:0)+RAR[BYID[cidOf(k)].r].lvl;
-  mine.sort((a,b)=>(val(a)-val(b))||(lacks(b)-lacks(a))||(cidOf(a)-cidOf(b)));
+  const val=k=>(k<0?100:0)+RAR[BYID[cidOf(k)].r].lvl, ow=k=>(T.o.wish||[]).includes(cidOf(k));
+  mine.sort((a,b)=>(ow(b)-ow(a))||(val(a)-val(b))||(lacks(b)-lacks(a))||(cidOf(a)-cidOf(b)));
   modal(`<h3>🔁 …et tu donnes</h3>
-    <p class="muted" style="margin:0;font-size:14px">Choisis jusqu'à ${TMAX} de tes doublons ou de tes <b style="color:#ffd75e">✨ Karma</b>. 🆕 = ${esc(T.o.pseudo.slice(0,20))} ne l'a pas encore.</p>
-    ${pickGrid(mine,T.give,lacks)}
+    <p class="muted" style="margin:0;font-size:14px">Choisis jusqu'à ${TMAX} de tes doublons ou de tes <b style="color:#ffd75e">✨ Karma</b>. 🆕 = ${esc(T.o.pseudo.slice(0,20))} ne l'a pas encore · 🔍 = ${esc(T.o.pseudo.slice(0,20))} la recherche.</p>
+    ${pickGrid(mine,T.give,lacks,ow)}
     <button class="bigbtn" id="tNext" ${T.give.length?"":"disabled"}>Voir l'échange (${T.give.length}/${TMAX}) →</button>
     <button class="btn2" style="width:100%;margin-top:10px" id="tBack">← Retour</button>`, m=>{
       m.querySelector("#tBack").onclick=()=>tradePickWant(T);
@@ -2855,14 +2867,16 @@ async function showGift(id,code){
   const me=session.pseudo.toLowerCase();
   const others=lbRows.filter(v=>String(v.pseudo).toLowerCase()!==me);
   const lacks=v=>!(v.coll&&v.coll[id]&&v.coll[id].n>0);
-  const need=others.filter(lacks).map(v=>String(v.pseudo)), has=others.filter(v=>!lacks(v)).map(v=>String(v.pseudo));
-  const btns=(arr,cls)=>arr.map(p=>`<button data-p="${esc(p)}" class="${cls}">${esc(p)}</button>`).join("");
+  const OW=await othersWish(), wants=p=>OW.some(x=>String(x.p).toLowerCase()===String(p).toLowerCase()&&x.w.includes(id));
+  const need=others.filter(lacks).map(v=>String(v.pseudo)).sort((a,b)=>wants(b)-wants(a)), has=others.filter(v=>!lacks(v)).map(v=>String(v.pseudo)).sort((a,b)=>wants(b)-wants(a));
+  const btns=(arr,cls)=>arr.map(p=>`<button data-p="${esc(p)}" class="${cls}">${wants(p)?"🔍 ":""}${esc(p)}</button>`).join("");
   modal(`<h3>🎁 Offrir une carte</h3>
     <div style="width:46%;margin:0 auto 10px">${code?codeCard(code):cardHTML(c,{})}</div>
     ${kOpts.length&&(spare(id)>=1||kOpts.length>1)?`<div class="vtabs" style="margin-top:0">${spare(id)>=1?`<button data-g="0" class="${code?"":"on"}">Classique</button>`:""}${kOpts.map(k=>`<button data-g="${k}" class="${code===k?"on":""}">✨ Karma n°${serOf(k)}</button>`).join("")}</div>`:""}
     <p class="muted" style="margin:0;font-size:14px">Tu offres <b>${code?`ta carte ✨ Karma n°${serOf(code)}`:"1 exemplaire"}</b> de « ${esc(c.t)} ». La carte complète l'album de ton ami·e, mais n'ajoute pas de retard à son compteur.</p>
     <div style="margin-top:12px"><b>À qui ?</b></div>
     ${!others.length?'<div class="plist"><span class="muted">Aucun autre joueur pour l\'instant.</span></div>':`
+    ${[...need,...has].some(wants)?'<div style="font-size:13px;margin-top:6px;color:#7ff3ff">🔍 = la recherche</div>':""}
     <div class="muted" style="font-size:13px;margin-top:6px">✨ Ne l'ont pas encore (${need.length})</div>
     <div class="plist" style="margin-top:6px">${btns(need,"")||'<span class="muted" style="font-size:13px">Tout le monde l\'a déjà !</span>'}</div>
     ${has.length?`<div class="muted" style="font-size:13px">L'ont déjà (${has.length})</div><div class="plist" style="margin-top:6px">${btns(has,"has")}</div>`:""}`}
@@ -3332,6 +3346,42 @@ addEventListener("devicemotion",e=>{ const a=e.accelerationIncludingGravity||e.a
   if(galop.length&&t-galop[galop.length-1]<180) return; galop=galop.filter(x=>t-x<3000); galop.push(t);
   if(galop.length===4&&navigator.vibrate) navigator.vibrate([60,90,60,90,60,90,60]);
   if(galop.length>=8){ galop=[]; const c=SECRETS.find(x=>x.sec==="hippo"); if(c&&!state.coll[c.id]){ for(let i=0;i<6;i++){ setTimeout(()=>noise(.05,.3,0,900),i*170); setTimeout(()=>noise(.04,.22,0,1400),i*170+80); } setTimeout(()=>unlockSecret("hippo"),1100); } } });
+/* ---------- Cartes recherchées ---------- */
+const WISH_MAX=15;
+const myWish=()=>Array.isArray(state&&state.wish)?state.wish.filter(id=>BYID[id]):[];
+function toggleWish(id){
+  if(!state) return false; const w=myWish(), i=w.indexOf(id);
+  if(i>=0) w.splice(i,1); else { if(w.length>=WISH_MAX){ toast(`${WISH_MAX} cartes recherchées maximum`); return null; } w.push(id); }
+  state.wish=w; state.wishT=Date.now(); save(); SFX.tap(); wishCache=null; return i<0;
+}
+let wishCache=null, wishAt=0;
+async function othersWish(){
+  if(wishCache&&Date.now()-wishAt<120000) return wishCache;
+  if(!online()) return wishCache||[];
+  try{ const r=await rpc("kt_wishes",{})||[]; wishCache=r.filter(x=>!state||String(x.o_pseudo).toLowerCase()!==String(state.pseudo).toLowerCase()).map(x=>({p:x.o_pseudo,w:(Array.isArray(x.o_wish)?x.o_wish:[]).map(Number)})); wishAt=Date.now(); }
+  catch(e){ wishCache=wishCache||[]; }
+  return wishCache;
+}
+async function fillWishedBy(id){
+  const box=$("#wishBy"); if(!box) return;
+  const who=(await othersWish()).filter(x=>x.w.includes(id)).map(x=>x.p);
+  if(!who.length||!$("#wishBy")) return;
+  const e=state.coll[id], can=e&&(spareOf(vn(e,id),id)>=1||myKarmaCodes(id).length);
+  box.innerHTML=`<div style="margin-top:10px;font-size:14px;color:#7ff3ff">🔍 Recherchée par <b>${who.slice(0,6).map(esc).join(", ")}${who.length>6?"…":""}</b>${can?`<br><span class="muted" style="font-size:13px">Tu en as en trop : offre-la ou propose un échange !</span>`:""}</div>`;
+}
+function wishBtnHTML(id){ const on=myWish().includes(id); return `<button class="btn2${on?" amber":""}" id="wishBtn" data-id="${id}">${on?"✓ Recherchée":"🔍 Je la recherche"}</button>`; }
+function bindWishBtn(root,after){ const b=root.querySelector("#wishBtn"); if(!b) return; b.onclick=ev=>{ ev.stopPropagation(); const id=+b.dataset.id, r=toggleWish(id); if(r===null) return; b.classList.toggle("amber",r); b.textContent=r?"✓ Recherchée":"🔍 Je la recherche"; toast(r?"Ajoutée à tes cartes recherchées 🔍":"Retirée de tes cartes recherchées"); if(after) after(); }; }
+function showMissing(c){
+  modal(`<div style="text-align:center"><div style="width:46%;margin:0 auto">${lockedHTML(c)}</div>
+    <div style="margin-top:10px">${num(c.id)} · <b style="color:${RAR[c.r].c}">${RAR[c.r].n}</b> · ${LIGNES[c.l].ic} Ligne ${c.l}</div>
+    <div class="muted" style="font-size:14px;margin:4px 0 12px">Pas encore trouvée. Signale-la comme recherchée : les autres joueurs le verront.</div>
+    ${wishBtnHTML(c.id)}<button class="btn2" style="width:100%;margin-top:10px" id="mX">Fermer</button></div>`, m=>{ bindWishBtn(m,()=>{ if(location.hash==="#album") renderAlbum(); }); m.querySelector("#mX").onclick=closeModal; });
+}
+function wishGridHTML(ids,coll){
+  if(!ids.length) return "";
+  return `<div style="margin-top:12px"><b>🔍 Cartes recherchées</b><div class="wgrid">${ids.map(id=>{ const c=BYID[id], mine=state&&state.coll[id], spare=mine&&(spareOf(vn(mine,id),id)>=1||myKarmaCodes(id).length);
+    return `<div class="wcell">${c.sec&&!mine?secretFoundHTML(c):cardHTML(c,{})}${spare?'<div class="wgive">🎁 tu l\'as en trop</div>':""}</div>`; }).join("")}</div></div>`;
+}
 /* ---------- Fiche joueur + vitrine ---------- */
 function vitItems(vit,coll,mine){
   return (Array.isArray(vit)?vit:[]).map(x=>{ const c=x&&BYID[x.id], e=c&&coll&&coll[x.id]; if(!e||!(+e.n>0||e.t)) return null;
@@ -3374,17 +3424,18 @@ function showPlayer(v){
       <div><b>${me?Object.keys(state.ach||{}).length:v.achn!=null?+v.achn:"–"}</b><span>🏅 succès</span></div>
       <div><b>${me?+((state.gare||{}).wins||0):v.gare&&v.gare.wins!=null?+v.gare.wins:0}</b><span>🚉 gares</span></div>
     </div>
-    <div id="pfArc"></div>
+    <div id="pfArc"></div><div id="pfWish"></div>
     <button class="bigbtn" id="pfAlb" style="margin-top:14px">📒 Voir l'album complet</button>
     <button class="btn2" style="width:100%;margin-top:8px" id="pfX">Fermer</button>`, m=>{
       m.querySelector("#pfX").onclick=closeModal;
       m.querySelector("#pfAlb").onclick=()=>{ closeModal(); setTimeout(()=>showOtherAlbum(me?{...v,coll:state.coll,title:state.title}:v),250); };
-      const fill=(vit,arc)=>{ const box=m.querySelector("#pfVit"); if(!box) return; const it=vitItems(vit,coll,me);
+      const fill=(vit,arc,wish)=>{ const box=m.querySelector("#pfVit"); if(!box) return; const it=vitItems(vit,coll,me);
+        const wb=m.querySelector("#pfWish"); if(wb) wb.innerHTML=wishGridHTML((Array.isArray(wish)?wish:[]).map(Number).filter(id=>BYID[id]).slice(0,WISH_MAX),coll);
         box.innerHTML=it.length?vitHTML(it):`<div class="muted" style="text-align:center;padding:10px 0;font-size:14px">${me?"Ta vitrine est vide : choisis tes cartes dans ton Profil.":"Pas encore de vitrine."}</div>`; vitBind(box);
         const a=m.querySelector("#pfArc"); if(a) a.innerHTML=arcChips(arc); };
-      if(me){ fill(state.vit,(state.arc||{}).b); return; }
+      if(me){ fill(state.vit,(state.arc||{}).b,myWish()); return; }
       if(!online()){ fill([],{}); return; }
-      rpc("kt_profile",{p_pseudo:String(v.pseudo)}).then(r=>fill((r||{}).vit,(r||{}).arc)).catch(()=>fill([],{}));
+      rpc("kt_profile",{p_pseudo:String(v.pseudo)}).then(r=>fill((r||{}).vit,(r||{}).arc,(r||{}).wish)).catch(()=>fill([],{},[]));
     });
   const md=document.querySelector("#modal .modal"); if(md) md.style.maxWidth="460px";
 }
