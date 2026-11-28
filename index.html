@@ -2644,6 +2644,7 @@ function showAtelier(only){
   if(only!==undefined) atFocus=only||null;
   const rows=CARDS.filter(c=>{ const e=state.coll[c.id]; return (!atFocus||c.id===atFocus)&&e&&(spare(c.id)>=1||(+vn(e,c.id).h||0)>=3); }).map(c=>{ const e=state.coll[c.id], sp=spare(c.id), cost=RCOST[c.r]; return {c,e,sp,cost,ok:sp>=cost,kok:(+e.h||0)>=3}; })
     .sort((a,b)=>(b.kok-a.kok)||(b.ok-a.ok)||(b.sp/b.cost-a.sp/a.cost));
+  if(atFocus&&!rows.length){ atFocus=null; return showAtelier(); }
   const nxt=r=>RORDER[RORDER.indexOf(r)+1];
   modal(`<h3>🔧 Atelier de recyclage</h3>
     <p class="muted" style="margin:-4px 0 12px;font-size:14px">Recycle tes exemplaires classiques en double contre une récompense (tu gardes toujours 1 exemplaire). Et avec 3 ✦ Holo identiques, tu obtiens une carte <b style="color:#ffd75e">✨ Karma</b>. Ton retard ne bouge pas.</p>
